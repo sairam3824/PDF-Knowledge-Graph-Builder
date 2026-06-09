@@ -1,0 +1,199 @@
+:root {
+  --ink: #17211a;
+  --muted: #5f6f63;
+  --paper: #f7f1e3;
+  --moss: #516b3f;
+  --rust: #b75f37;
+  --sky: #92b6c4;
+  --line: rgba(23, 33, 26, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(146, 182, 196, 0.45), transparent 34rem),
+    radial-gradient(circle at 90% 0%, rgba(183, 95, 55, 0.2), transparent 30rem),
+    linear-gradient(135deg, #faf3df, #eaf0df);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.15rem;
+  color: #fffaf0;
+  background: var(--rust);
+  cursor: pointer;
+  box-shadow: 0 0.8rem 1.8rem rgba(183, 95, 55, 0.25);
+}
+
+.shell {
+  width: min(1320px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.hero {
+  max-width: 840px;
+  animation: rise 500ms ease-out both;
+}
+
+.eyebrow {
+  color: var(--rust);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 780px;
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 5.8rem);
+  line-height: 0.92;
+}
+
+h2 {
+  margin: 1.2rem 0 0.65rem;
+  font-size: 1.05rem;
+}
+
+.lede {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.ask-card,
+.panel,
+.graph-wrap,
+.results {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: rgba(255, 250, 240, 0.72);
+  box-shadow: 0 1.2rem 3rem rgba(23, 33, 26, 0.1);
+  backdrop-filter: blur(18px);
+}
+
+.ask-card {
+  margin: 2rem 0;
+  padding: 1rem;
+}
+
+.ask-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.62);
+  outline: none;
+}
+
+textarea {
+  min-height: 190px;
+  resize: vertical;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.status {
+  min-height: 1.2rem;
+  color: var(--moss);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1rem;
+}
+
+.panel {
+  padding: 1rem;
+}
+
+.panel button,
+.panel select,
+.panel input {
+  margin-bottom: 0.7rem;
+}
+
+.graph-wrap {
+  min-height: 650px;
+  overflow: hidden;
+}
+
+#graph {
+  height: 650px;
+}
+
+.evidence {
+  max-height: 230px;
+  overflow: auto;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.quote {
+  border-left: 3px solid var(--sky);
+  margin: 0.7rem 0;
+  padding-left: 0.7rem;
+}
+
+.results {
+  margin-top: 1rem;
+  padding: 1rem;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .workspace,
+  .ask-row {
+    grid-template-columns: 1fr;
+  }
+}

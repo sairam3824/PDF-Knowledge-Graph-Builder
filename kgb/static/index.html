@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF to Knowledge Graph</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">PDF → Knowledge Graph</p>
+        <h1>Ask your corpus like it is a structured research map.</h1>
+        <p class="lede">Anthropic translates questions into Cypher, Neo4j answers them, and vis-network shows the evidence-backed graph.</p>
+      </section>
+
+      <section class="ask-card">
+        <label for="question">Natural language query</label>
+        <div class="ask-row">
+          <input id="question" placeholder="Show papers that cite Vaswani 2017 and discuss sparse attention" />
+          <button id="askBtn">Ask</button>
+        </div>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel">
+          <h2>Generated Cypher</h2>
+          <textarea id="cypher" spellcheck="false"></textarea>
+          <button id="runCypherBtn">Edit and re-run</button>
+
+          <h2>Explore</h2>
+          <input id="search" placeholder="Search entity name" />
+          <select id="typeFilter">
+            <option value="">All types</option>
+            <option>PERSON</option>
+            <option>ORG</option>
+            <option>CONCEPT</option>
+            <option>PAPER</option>
+            <option>METHOD</option>
+            <option>DATASET</option>
+          </select>
+          <button id="searchBtn">Filter graph</button>
+
+          <h2>Node evidence</h2>
+          <div id="evidence" class="evidence">Click a node to inspect source PDFs and evidence quotes.</div>
+        </aside>
+
+        <section class="graph-wrap">
+          <div id="graph"></div>
+        </section>
+      </section>
+
+      <section class="results">
+        <h2>Results</h2>
+        <div id="table"></div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
