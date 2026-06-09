@@ -1,0 +1,37 @@
+[project]
+name = "pdf-knowledge-graph-builder"
+version = "0.1.0"
+description = "PDF to Neo4j knowledge graph pipeline with Anthropic extraction and natural language querying."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "anthropic>=0.39.0",
+  "fastapi>=0.115.0",
+  "hdbscan>=0.8.40",
+  "httpx>=0.27.0",
+  "neo4j>=5.25.0",
+  "numpy>=1.26.0",
+  "pydantic>=2.9.0",
+  "pymupdf>=1.24.0",
+  "python-dotenv>=1.0.1",
+  "rich>=13.8.0",
+  "scikit-learn>=1.5.0",
+  "sentence-transformers>=3.1.0",
+  "tqdm>=4.66.0",
+  "typer>=0.12.5",
+  "uvicorn[standard]>=0.30.0"
+]
+
+[project.scripts]
+kgb = "kgb.cli:app"
+
+[build-system]
+requires = ["setuptools>=73.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kgb*"]
+
+[tool.setuptools.package-data]
+kgb = ["static/*"]
